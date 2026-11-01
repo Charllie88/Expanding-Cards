@@ -2,13 +2,10 @@ const cards = document.querySelectorAll(".card");
 
 cards.forEach((card) => {
   card.addEventListener("click", () => {
-    removeActiveClasses();
-    card.classList.add("active");
+    cards.forEach((otherCard) => {
+      const isSelected = otherCard === card;
+      otherCard.classList.toggle("active", isSelected);
+      otherCard.setAttribute("aria-pressed", String(isSelected));
+    });
   });
 });
-
-function removeActiveClasses() {
-  cards.forEach((card) => {
-    card.classList.remove("active");
-  });
-}

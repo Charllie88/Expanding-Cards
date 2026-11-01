@@ -1,20 +1,22 @@
 # Expanding Cards
 
-A simple interactive project using HTML, CSS, and JavaScript. Click on a card to expand it and reveal its content. Great for learning about flexbox, transitions, and event handling.
+A responsive landscape gallery built with vanilla HTML, CSS, and JavaScript. Select a panel to expand it and reveal its title.
 
 ## Features
 
-- Responsive layout
-- Smooth transitions
-- Click to expand any card
+- Five landscape panels with an animated selected state.
+- Native buttons support mouse, keyboard, and assistive-technology interaction.
+- The selected panel exposes its state with `aria-pressed`.
+- Layout adapts from a horizontal gallery on larger screens to a vertical gallery on smaller screens.
+- Motion is reduced when the operating system requests reduced motion.
+- Landscape images are loaded from Unsplash and require an internet connection.
 
-## Usage
+## Run locally
 
-1. Clone or download this repository.
-2. Open `index.html` in your browser.
+No package manager, build step, or additional dependencies are required. Clone or download this repository and open `index.html` in a browser. To serve it locally, use any static file server from the project directory.
 
-## Project Structure
+## Project files
 
-- `index.html` - Main HTML file
-- `style.css` - Styles for the cards and layout
-- `script.js` - JavaScript for interactivity
+- `index.html` - Semantic page structure and landscape panel content.
+- `style.css` - Visual styles, responsive breakpoints, focus states, and motion preferences.
+- `script.js` - Updates the expanded panel and its accessible selected state.

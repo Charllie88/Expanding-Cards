@@ -1,47 +1,177 @@
+:root {
+    color-scheme: dark;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #f8fafc;
+    background: #10232d;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    --color-text-muted: #bdcbd2;
+    --color-border: rgb(255 255 255 / 28%);
+    --color-focus: #fcd34d;
+    --space-page: clamp(1.25rem, 5vw, 4rem);
+    --gap-cards: clamp(0.65rem, 1.5vw, 1.25rem);
+    --radius-card: 1.25rem;
+    --motion-duration: 500ms;
+}
+
 * {
     box-sizing: border-box;
 }
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #3796c5;
-    color: #fff;
-    margin: 0;
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    min-height: 100svh;
+    margin: 0;
+    padding: var(--space-page);
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgb(31 84 99 / 50%), transparent 58%),
+        #10232d;
 }
+
+.page {
+    width: min(100%, 74rem);
+}
+
+.page-header {
+    margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    color: #8ed3dc;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+}
+
+.intro {
+    margin: 0.75rem 0 0;
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
 .container {
     display: flex;
-    width: 90vw;
-    height: 80vh;
-    gap: 20px;
+    width: 100%;
+    height: clamp(24rem, 64vh, 43rem);
+    height: clamp(24rem, 64svh, 43rem);
+    gap: var(--gap-cards);
 }
+
 .card {
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    min-width: 0;
     height: 100%;
     flex: 1;
-    border-radius: 20px;
-    border: #fff 3px solid; 
-    position: relative;
-    cursor: pointer;
-    transition: flex 0.5s ease-in;
-    display: flex;
     align-items: flex-end;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     overflow: hidden;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: #24434d;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 22%);
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+    transition:
+        flex var(--motion-duration) ease,
+        border-color var(--motion-duration) ease,
+        transform 180ms ease;
 }
-.card h3 {
-    margin: 0 0 20px 20px;
-    font-size: 2rem;
+
+.card::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 38%, rgb(5 15 20 / 78%));
+    content: "";
+}
+
+.card:hover {
+    border-color: rgb(255 255 255 / 72%);
+}
+
+.card:focus-visible {
+    z-index: 1;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+}
+
+.card h2 {
+    position: relative;
+    margin: 0;
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 650;
     opacity: 0;
-    transition: opacity 0.3s ease-in;
+    transform: translateY(0.5rem);
+    transition:
+        opacity 250ms ease,
+        transform 250ms ease;
 }
+
 .card.active {
     flex: 5;
+    border-color: rgb(255 255 255 / 80%);
 }
-.card.active h3 {
+
+.card.active h2 {
     opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 40rem) {
+    body {
+        align-items: start;
+    }
+
+    .page-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .container {
+        height: clamp(27rem, 67svh, 39rem);
+        flex-direction: column;
+    }
+
+    .card {
+        padding: 0.85rem 1rem;
+        border-radius: 1rem;
+    }
+
+    .card h2 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-height: 36rem) and (min-width: 40.01rem) {
+    .container {
+        height: 65vh;
+        height: 65svh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }
